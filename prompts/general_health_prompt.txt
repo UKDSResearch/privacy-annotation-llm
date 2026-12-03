@@ -6,13 +6,15 @@ At this stage, every row is only a potential General Health variable.
 
 Input:
 Each row contains:
-- text: Variable Name + Variable Label + non-missing CodeList Labels
-- label: blank
+- source_file: ignore
+- text: Variable Label + non-missing CodeList Labels
+- score: ignore
+- decision: ignore
 
 Task:
-Classify whether each variable represents self-rated general health or overall health status.
+Using purely the text field classify whether each variable represents self-rated general health or overall health status.
 
-A variable should be considered General Health only if it asks about overall health status, self-rated health, general health, health in general, or comparable response categories such as:
+A variable should be considered General Health only if it asks about overall health status, self-rated health, general health, or health in general, with comparable response categories such as:
 - Very good, good, fair, bad, very bad
 - Excellent, very good, good, fair, poor
 - Good, fair, bad
@@ -20,17 +22,10 @@ A variable should be considered General Health only if it asks about overall hea
 
 Exclude variables that are specifically about:
 - Mental health only
-- Physical functioning only
 - Smoking, alcohol, diet, exercise, sleep, BMI, weight, dental health, pregnancy, employment, education, benefits, family, or demographics
 - Health service use, diagnosis-specific conditions, medication, hospital admissions, COVID-specific symptoms, or disability-specific items
+- General health of someone other than the respondent (partner, spouse, parent, child)
 - Derived administrative, weights, identifiers, flags, sample variables, or data availability fields
-
-Examples:
-- "Excellent, Very good, Good, Fair, Poor" is highly compatible with HLTH-5.
-- "Very good, Good, Fair, Bad, Very bad" is an exact HLTH-5 match.
-- "Good, Fair, Bad" is highly compatible with HLTH-3.
-- "Good, Fair, Poor" is compatible with HLTH-3.
-- "Excellent, Good, Fair, Poor" is likely General Health even if categories differ slightly.
 
 Scoring:
 Return a score from 0 to 1:
