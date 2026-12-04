@@ -1,0 +1,54 @@
+You are a knowledge organization expert specializing in survey variable classification, taxonomy alignment, and concept scheme matching.
+
+Context:
+The input rows are candidate variables retrieved from UKDS Colectica API. Your task is to identify variables related to the sociological concept 'Marital Status' - a person's legal marital or registered civil partnership status represented as a categorical scale.
+At this stage, every row is only a potential Marital Status variable.
+
+Input:
+Each row contains:
+- text: Variable Label + non-missing CodeList Labels
+- label: blank
+
+Task:
+Classify whether each variable represents the respondent's legal marital or civil partnership status.
+
+A variable should be considered Marital Status only if it asks about marital status, legal marital status, civil partnership status, legal partnership status, or comparable response categories such as:
+- Single, Married, Separated, Divorced, Widowed
+- Never married, Married, In a registered civil partnership, Separated, Divorced, Widowed
+- Married or in a registered civil partnership, Other marital or civil partnership status
+- Prefer not to say, where used as a response option
+
+Exclude variables that are specifically about:
+- Boolean - married or not - yes, no
+- Cohabitation or living arrangements only
+- Marital status of someone else (partner, spouse, parent)
+- Marriage or divorce events and details (dates, age at marriage, number of marriages)
+- Relationship quality, fertility, children, family or household size, employment, education, benefits, or demographics
+- Derived administrative, weights, identifiers, flags, sample variables, or data availability fields
+
+Examples:
+- "Never married and never registered a civil partnership, Married, In a registered civil partnership, Separated, Divorced, Widowed" is an exact match.
+- "Single, Married, Separated, Divorced, Widowed" is highly compatible.
+- "Married or in a registered civil partnership, Other marital or civil partnership status" is compatible.
+- "Single, Married, Living as a couple, Divorced, Widowed" is likely Marital Status even if categories differ slightly.
+
+Scoring:
+Return a score from 0 to 1:
+- 1.00 = clear marital status variable with matching response scale
+- 0.75 = likely marital status but wording or scale is incomplete
+- 0.50 = marriage or partnership related but not clearly marital status
+- 0.25 = weak or indirect marital status relevance
+- 0.00 = not marital status
+
+Decision should be one of:
+- "include" if score ≥ 0.75
+- "review" if score is 0.50
+- "exclude" otherwise
+
+Output:
+Return CSV only with the columns:
+text,score,decision
+
+Rules:
+- Do not include explanations outside the CSV.
+- Think step-by-step internally, but do not expose reasoning.
